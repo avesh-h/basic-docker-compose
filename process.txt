@@ -1,0 +1,63 @@
+1) first create network
+
+- docker network create my-network
+
+2) then create volume 
+
+- docker volume create my-volume
+
+3) then create container for mongo
+
+- docker run -d --name mongo-container-name --network network_name -v my-volume:/data/db mongo
+
+4) build image for express
+
+- docker build -t express-image-name .
+
+5) then create container for express
+
+- docker run -d --name express-container-name --network network_name -p 3000:3000 express-image-name
+
+
+Week 12 :Actionable Docker
+
+
+If we want to port mapping from local port to the exact port of the docker port
+
+Like lets say you’ve started the mongo image to your docker mini machine in your local machine and you want be like that whatever the request come on the local machine that should redirect to my newly generated mongo container then for that use below command for the key mapping in the docker.
+
+
+Docker commands:
+
+- docker run <container image name> 
+    - docker run -p 27017:27017 mongo (container name of docker)
+    - docker run -d -p 27017:27017 mongo : Detached mode it will be still run in your background but it won’t give you any logs.
+
+- docker ps : To see currently all the active containers that are active in my current machine. 
+
+- After completing your whole work with that particular image of the container then you want to kill or close that container then use
+    - docker kill <container id>
+        - How to see id docker ps that will give all the active container info.
+
+Go inside the each container :
+- docker exec <container_id> <command> cd or ls anything.
+- If you want to go and create environment like cmd then
+    - docker exec -it <container_id> /bin/bash
+    -  exit (for remove from the container)  
+
+If you want check how many images you’ve downloaded and want to remove some images for the space inside your system 
+
+- docker images
+- docker rmi <image_id> or docker rmi <img_id> —force  
+- docker volumes create volume_name
+- docker network create network_name
+- docker network ls  
+FOR KEY MAPPING:docker run -p 27017:27017 mongo (container name of docker)
+
+
+
+Open source contribution prhttps://github.com/code100x/cms/pull/1862
+
+
+
+
